@@ -32,9 +32,17 @@ function App() {
         <section className="welcome">
           <h1>Welcome to LegalDocs</h1>
           <p>
-            Your centralized platform for legal document
+            Your platform for legal document
             classification and records management.
           </p>
+        </section>
+
+        <section className="search-section" id="search">
+          <h2>Find a Document</h2>
+          <input
+            type="text"
+            placeholder="Search by document name, category, or keyword..."
+          />
         </section>
 
         <section className="dashboard">
@@ -81,14 +89,6 @@ function App() {
               Selected: {selectedFile}
             </p>
           )}
-        </section>
-
-        <section className="search-section" id="search">
-          <h2>Find a Document</h2>
-          <input
-            type="text"
-            placeholder="Search by document name, category, or keyword..."
-          />
         </section>
 
         <section className="documents" id="documents">
