@@ -1,0 +1,12 @@
+flask
+flask-cors
+
+pytesseract
+pillow
+
+PyMuPDF
+
+spacy
+
+transformers
+torch
