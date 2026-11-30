@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>contact form</title>
+    <link rel="stylesheet" href="contact-us.css">
+</head>
+<body>
+    <div class="container">
+        <h1> Contact us</h1>
+
+        <form id="contact-form" method="post" action="">
+            <label for="name"> Name</label>
+            <input type="text" id="name" name="name" placeholder="Your Name" required>
+
+            <label for="email"> Email</label>
+            <input type="text" id="email" email="email" placeholder="Your Email" required>
+            
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Write something" style="height: 200px;" required></textarea> 
+             
+            <input type="submit" value="Submit">
+        </form>  
+         
+        <footer>
+            <p>&copy; LegalDocs - AI Powered Document Classification and Records Management.</p>
+        </footer>
+    </div>
+      <script src="contact-us.js"></script>
+</body>
+</html>
+
