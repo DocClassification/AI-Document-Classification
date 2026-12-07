@@ -1,10 +1,10 @@
 # backend/app.py
 
-from flask import (
-    Flask,
-    request,
-    jsonify
-)
+from legalbert import generate_embedding
+
+from classifier import classify_document
+
+from flask import (Flask, request, jsonify)
 
 from flask_cors import CORS
 
@@ -26,10 +26,8 @@ UPLOAD_FOLDER = "uploads"
 
 ocr = OCRProcessor()
 
-@app.route(
-    "/upload",
-    methods=["POST"]
-)
+
+@app.route("/upload", methods=["POST"])
 def upload_file():
     uploaded_file = (request.files["file"])
     filepath = os.path.join(UPLOAD_FOLDER, uploaded_file.filename)
@@ -42,15 +40,18 @@ def upload_file():
 
     metadata = (generate_metadata(uploaded_file.filename,entities))
 
+    embedding = generate_embedding(text)
+
+    document_type = classify_document(text)
+
     return jsonify({
-        "success":
-            True,
-        "filename":
-            uploaded_file.filename,
-        "preview":
-            text[:400],
-        "metadata":
-            metadata
+        "success": True,
+        "filename": uploaded_file.filename,
+        "preview": text[:400],
+        "metadata": metadata,
+        "legalbert": True,
+        "embedding_size": embedding.shape[1],
+        "document_type": document_type
     })
 
 if __name__ == "__main__":
