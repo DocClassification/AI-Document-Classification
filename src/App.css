@@ -50,34 +50,6 @@ body {
   border-radius: 20px;
 }
 
-input[type=text], input[type=email],textarea{
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    resize: vertical;
-}
-
-label{
-    padding: 12px 12px 12px 0px;
-    display: inline-block;
-
-}
-
-input[type=submit]{
-    background-color: #4CAF50;
-    color: white;
-    padding: 12px 12px;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    float: right;
-}
-
-input[type=submit]:hover{
-    background-color: #45a049;
-}
-
 footer {
   text-align: center;
   padding: 25px;
@@ -207,6 +179,34 @@ footer {
   background-color: #888989;
   color:#000000;
   font-size: 13px;
+}
+
+input[type=text], input[type=email],textarea{
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    resize: vertical;
+}
+
+label{
+    padding: 12px 12px 12px 0px;
+    display: inline-block;
+
+}
+
+input[type=submit]{
+    background-color: #4CAF50;
+    color: white;
+    padding: 12px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    float: right;
+}
+
+input[type=submit]:hover{
+    background-color: #45a049;
 }
 
 @media (max-width: 700px) {
