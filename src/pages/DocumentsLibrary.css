@@ -1,0 +1,142 @@
+.documents-library-page {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.library-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.library-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  max-width: 500px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: #94a3b8;
+}
+
+.library-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #334155;
+  font-size: 14px;
+}
+
+.library-search input::placeholder {
+  color: #94a3b8;
+}
+
+.filter-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  color: #475569;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.filter-button:hover {
+  background-color: #f8fafc;
+}
+
+.library-container {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 25px;
+}
+
+.library-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.library-heading h2 {
+  font-size: 18px;
+  color: #1e293b;
+  margin-bottom: 6px;
+}
+
+.library-heading p {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.document-count {
+  font-size: 12px;
+  color: #64748b;
+  background-color: #f1f5f9;
+  padding: 7px 11px;
+  border-radius: 20px;
+}
+
+.library-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.library-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 65px;
+  height: 65px;
+  background-color: #eff6ff;
+  color: #2563eb;
+  border-radius: 14px;
+  margin-bottom: 18px;
+}
+
+.library-empty-state h3 {
+  font-size: 16px;
+  color: #334155;
+  margin-bottom: 8px;
+}
+
+.library-empty-state p {
+  max-width: 350px;
+  font-size: 13px;
+  color: #94a3b8;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .library-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .library-search {
+    max-width: none;
+  }
+
+  .filter-button {
+    justify-content: center;
+  }
+
+  .library-container {
+    padding: 18px;
+  }
+}

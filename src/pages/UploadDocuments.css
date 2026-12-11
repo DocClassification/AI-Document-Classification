@@ -1,0 +1,124 @@
+.upload-page {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.upload-container {
+  background-color: #ffffff;
+  border: 1px dashed #b8c7dc;
+  border-radius: 14px;
+  padding: 55px 25px;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.upload-icon {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  border-radius: 14px;
+  background-color: #eff6ff;
+  color: #2563eb;
+}
+
+.upload-container h2 {
+  font-size: 19px;
+  color: #1e293b;
+  margin-bottom: 10px;
+}
+
+.upload-container p {
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+.choose-file-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.choose-file-button:hover {
+  background-color: #1d4ed8;
+}
+
+.choose-file-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.selected-file {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 22px;
+  color: #334155;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.processing-message {
+  color: #2563eb !important;
+  margin-top: 20px;
+}
+
+.upload-result {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 25px;
+}
+
+.result-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #15803d;
+  margin-bottom: 25px;
+}
+
+.result-heading h2 {
+  color: #1e293b;
+  font-size: 18px;
+}
+
+.upload-result h3 {
+  color: #334155;
+  font-size: 15px;
+  margin: 22px 0 12px;
+}
+
+.upload-result p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.upload-result pre {
+  background-color: #f8fafc;
+  padding: 15px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 13px;
+  color: #334155;
+}
+
+.text-preview {
+  white-space: pre-wrap;
+}
