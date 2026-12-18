@@ -70,7 +70,7 @@ function UploadDocuments() {
           type="file"
           ref={fileInput}
           onChange={handleFileChange}
-          accept=".pdf,.png,.jpg,.jpeg,.doc,.docx"
+          accept=".pdf,.png,.jpg,.jpeg,"
           hidden
         />
 
@@ -117,6 +117,24 @@ function UploadDocuments() {
           <p className="text-preview">
             {processingResult.preview}
           </p>
+          <h3>Identified Legal Clauses</h3>
+          {processingResult.clauses?.length > 0 ? (
+              <div className="identified-clauses">
+                {processingResult.clauses.map((clause, index) => (
+                    <div key={index} className="clause-card">
+                      <h4>{clause.category}</h4>
+                      <p> {clause.text}</p>
+                      <p> <strong> Model Score:</strong>{" "} {clause.score.toFixed(4)} </p>
+                    </div>
+                    )
+                    )}
+                </div>
+          ) : (
+              <p> No clauses identified.</p>
+          )}
+          {processingResult.clause_analysis?.truncated && (
+              <p> *Clause analysis is limited to the first 60,000 characters.</p>
+          )}
         </section>
       )}
     </div>

@@ -242,3 +242,16 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+#Fine-tuned AI models
+backend/models/
+
+#Uploaded legal documents
+backend/uploads/
+
+#Training
+backend/checkpoints/
+backend/runs/
+
+#Testing
+backend/models/legalbert_cuad_first_test
