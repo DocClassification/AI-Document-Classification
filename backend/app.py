@@ -2,8 +2,12 @@
 
 import os
 import uuid
-from flask import Flask, request, jsonify
+from jinja2 import Environment, FileSystemLoader
+from flask import Flask, request, jsonify, render_template
+from flask.templating import Template
+from flask_migrate import Migrate
 from flask_cors import CORS
+from flask_sqlalchemy import SQLAlchemy
 from werkzeug.utils import secure_filename
 from legalbert import generate_embedding
 from classifier import classify_document
@@ -11,19 +15,35 @@ from clause_identifier import identify_clauses
 from ocr import OCRProcessor
 from preprocess import extract_entities
 from metadata import generate_metadata
-app = Flask(__name__)
+app = Flask(__name__, template_folder='AI-Document-Classification')
 CORS(app)
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 UPLOAD_FOLDER = os.path.join(BASE_DIR,"uploads",)
 os.makedirs(UPLOAD_FOLDER, exist_ok=True,)
 ALLOWED_EXTENSIONS = {".pdf",".png",".jpg",".jpeg",}
 app.config["MAX_CONTENT_LENGTH"] = (16 * 1024 * 1024)
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///db.sqlite3'
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+
+
+db = SQLAlchemy(app)
 
 ocr = OCRProcessor()
+
+class FileData(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    file_name = db.Column(db.String(100), unique=False, nullable=False)
+    file_path = db.Column(db.String(100), unique=False, nullable=True)
+    file_type = db.Column(db.String(100), unique=False, nullable=True)
+    file_metadata = db.Column(db.JSON, unique=False, nullable=False)
 
 def allowed_file(filename):
     extension = os.path.splitext(filename)[1].lower()
     return extension in ALLOWED_EXTENSIONS
+@app.route('/')
+def blargh():
+    print("blargh")
+    return render_template('index.html')
 
 @app.route("/upload", methods=["POST"])
 def upload_file():
@@ -55,6 +75,15 @@ def upload_file():
 
         if document_type in ["Contract","Lease"]:
             clause_result = identify_clauses(text)
+
+
+        f = FileData(file_name=original_filename, file_path=filepath, file_type=document_type, file_metadata=metadata)
+        db.session.add(f)
+        db.session.commit()
+
+        biles = FileData.query.all()
+        print([{"id": u.id, "filename": u.file_name, "dType":u.file_type, "metadata":u.file_metadata} for u in biles])
+
         return jsonify({
             "success": True,
             "filename": original_filename,
@@ -79,7 +108,13 @@ def upload_file():
             "success": False,
             "error": "Document processing failed.",
         }), 500
-
-
+@app.route("/documents", methods=["GET"])
+def index():
+    files = FileData.query.all()
+    return jsonify([{"id":u.id,"filename":u.file_name, "dType":u.file_type, "metadata":u.file_metadata} for u in files])
+    #print([{"id":u.id,"filename":u.file_name, "dType":u.file_type} for u in files])
+    #return jsonify(["Apple", "Banana", "Cherry"])
 if __name__ == "__main__":
+    with app.app_context():
+        db.create_all()
     app.run(debug=True, port=5000)

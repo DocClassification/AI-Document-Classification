@@ -2,7 +2,9 @@ import { useRef, useState } from "react";
 import { Upload, FileText, CheckCircle } from "lucide-react";
 import "./UploadDocuments.css";
 
+
 function UploadDocuments() {
+  console.log("roger");
   const fileInput = useRef(null);
 
   const [selectedFile, setSelectedFile] = useState(null);

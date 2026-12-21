@@ -16,6 +16,7 @@ body {
   font-family: Arial, sans-serif;
   background-color: #f4f6fa;
   color: #1e293b;
+  white-space: pre-line;
 }
 
 button,
