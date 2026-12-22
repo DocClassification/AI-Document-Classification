@@ -8,79 +8,85 @@ import {
 import "./DocumentsLibrary.css";
 import {useEffect, useState } from 'react';
 
-function getFruits() {
-  return new Promise(resolve => {
-    setTimeout(() => {
-      resolve(["Apple", "Banana", "Cherry"]);
-    }, 1000);
-  });
-}
+
 
 function DocumentsLibrary() {
   const [fileResult, setFileResult] = useState([]);
-/*
-  const handleFileData = async () => {
-    console.log("fileResult2")
-    try {
-    const response = await fetch(
-        "http://localhost:5000/documents",
-        {method: "GET"}
-    );
-
-    if (!response.ok) {
-      throw new Error("No Files Found");
-    }
-
-
-      const data = await response.json();
-      setFileResult(data);
-
-      console.log(data);
-
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
-  fileResult.forEach((fr, index) => {
-    console.log(index, fr.metadata.dates, "hh");
-    const listItem = document.createElement('li');
-    listItem.textContent = fileResult[index].id + fileResult[index].filename + '\n' + fileResult[index].metadata.people[0];
-    document.querySelector('ul').appendChild(listItem);
-  });
-
-  const [count, setCount] = useState(0);
-*/
 
 
 
+  const [query, setQuery] = useState('');
   const [fruits, setFruits] = useState(null);
+  const [toDelete, setToDelete] = useState(null);
+
+
 
   useEffect(() => {
+
     async function load() {
-      const response = await fetch("http://localhost:5000/documents");
-      const data = await response.json();
-      setFruits(data);
+      try {
+        const response = await fetch("http://localhost:5000/documents");
+        const data = await response.json();
+        setFruits(data);
+      } catch (error){
+        console.error('Error fetching data:', error);
+      }
     }
     load();
+
+
+
   }, []);
 
-  console.log(fruits);
 
   if (fruits === null) {
     return <p>Loading...</p>;
   }
 
+  const onDelete = async (event) => {
+    console.log(event.target.value);
+    const response = await fetch(
+        "http://localhost:5000/documents",
+        {
+          method: "POST",
+          body: event.target.value,
+        });
+    const data = await response.json();
+    setFruits(data);
+    window.location.reload();
+  }
+
 
 
   /*
-  useEffect(() => {
-    //handleFileData()
+  const filteredResults = fruits.filter(fruits =>
+    fruits.metadata.filename.toLowerCase().includes(query.toLowerCase())
+  );*/
 
-    fetch("http://localhost:5000/documents").then(response => response.json()).then(info => setFruits(info));
-    console.log(info);
+  const filteredResults = fruits.filter(uga);
+  console.log(fruits);
+  function uga(fruits){
+    if (query.slice(0,2) === 'p:'){
+      console.log(fruits.metadata.people, "jj");
+      let newQuery = query.replace("p:", "");
+      const lowercased = fruits.metadata.people.map(bla => bla.toLowerCase());
+      return lowercased.includes(newQuery.toLowerCase());
 
-  }, []);*/
+    } else if (query.slice(0,2) === 'd:'){
+      let newQuery = query.replace("d:", "");
+      const lowercased = fruits.metadata.dates.map(bla => bla.toLowerCase());
+      return lowercased.includes(newQuery.toLowerCase());
+    }
+    else if (query.slice(0,2) === 'o:'){
+      let newQuery = query.replace("o:", "");
+      const lowercased = fruits.metadata.organizations.map(bla => bla.toLowerCase());
+      return lowercased.includes(newQuery.toLowerCase());
+    }
+    else{
+      return fruits.metadata.filename.toLowerCase().includes(query.toLowerCase());
+    }
+
+  }
 
 
 
@@ -104,7 +110,8 @@ function DocumentsLibrary() {
                 placeholder="Search documents by name..."
                 aria-label="Search documents by name"
                 id="myInput"
-
+                value={query}
+				onChange={(e) => setQuery(e.target.value)}
             />
           </div>
 
@@ -138,20 +145,12 @@ function DocumentsLibrary() {
           </div>
 
           <div className="library-full-state">
-            <ul id="myUL">
-              <li><a href="#">Adele</a></li>
-              <li><a href="#">Agnes</a></li>
 
-              <li><a href="#">Billy</a></li>
-              <li><a href="#">Bob</a></li>
-
-              <li><a href="#">Calvin</a></li>
-              <li><a href="#">Christina</a></li>
-              <li><a href="#">Cindy</a></li>
-            </ul>
             <ul id="file-data">
-              {fruits.map(fruits => <li key={fruits.id}>FileName: {fruits.filename} File
-                type: {fruits.dType} Metadata: {fruits.metadata.people}</li>)}
+              {filteredResults.map(fruits => <li key={fruits.id}>FileName: {fruits.metadata.filename} File
+                type: {fruits.dType} Metadata: {fruits.metadata.people}
+                <button value={fruits.id} onClick={onDelete}>delete{fruits.id}</button>
+              </li>)}
             </ul>
 
 

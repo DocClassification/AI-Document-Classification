@@ -40,10 +40,7 @@ class FileData(db.Model):
 def allowed_file(filename):
     extension = os.path.splitext(filename)[1].lower()
     return extension in ALLOWED_EXTENSIONS
-@app.route('/')
-def blargh():
-    print("blargh")
-    return render_template('index.html')
+
 
 @app.route("/upload", methods=["POST"])
 def upload_file():
@@ -108,12 +105,19 @@ def upload_file():
             "success": False,
             "error": "Document processing failed.",
         }), 500
-@app.route("/documents", methods=["GET"])
+@app.route("/documents", methods=["GET", "POST"])
 def index():
     files = FileData.query.all()
-    return jsonify([{"id":u.id,"filename":u.file_name, "dType":u.file_type, "metadata":u.file_metadata} for u in files])
-    #print([{"id":u.id,"filename":u.file_name, "dType":u.file_type} for u in files])
-    #return jsonify(["Apple", "Banana", "Cherry"])
+    if request.method == "GET":
+        return jsonify([{"id":u.id,"filename":u.file_name, "dType":u.file_type, "metadata":u.file_metadata} for u in files])
+    elif request.method == "POST":
+        print(int(request.data) ,'gotcha')
+        id = int(request.data)
+        data =db.session.get(FileData, id)
+        db.session.delete(data)
+        db.session.commit()
+        return jsonify([{"id":u.id,"filename":u.file_name, "dType":u.file_type, "metadata":u.file_metadata} for u in files])
+
 if __name__ == "__main__":
     with app.app_context():
         db.create_all()
